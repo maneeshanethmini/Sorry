@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<title>සුදූ මැනික ❤️</title>
+<meta name="claude:search" content="A romantic apology page for a girlfriend. It asks if she is still angry; the Yes button runs away and pleads with her, and tapping No reveals a sorry message, an I love you, and a long heartfelt love letter in Sinhala with falling hearts. Pink dreamy look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg1:#ffd1e3;--bg2:#ffb3d1;--bg3:#e8a6ff;
+  --card:rgba(255,255,255,.72);--text:#6b1038;--accent:#e6155f;--accent2:#ff5c93;--muted:#a23a68;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg1:#2a0a1d;--bg2:#4a0f33;--bg3:#2d1250;
+    --card:rgba(255,255,255,.1);--text:#ffe3ee;--accent:#ff4d8d;--accent2:#ff86b0;--muted:#ffb0cd;
+  }
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg1:#2a0a1d;--bg2:#4a0f33;--bg3:#2d1250;--card:rgba(255,255,255,.1);--text:#ffe3ee;--accent:#ff4d8d;--accent2:#ff86b0;--muted:#ffb0cd}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{
+  font-family:'Noto Sans Sinhala',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--text);
+  background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+  background-size:300% 300%;animation:flow 14s ease infinite;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;
+}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.heart{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.card{
+  position:relative;z-index:2;width:min(92vw,460px);max-height:86vh;overflow-y:auto;
+  padding:32px 22px 30px;text-align:center;
+  background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-radius:28px;border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 20px 60px rgba(230,21,95,.25);animation:pop .7s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.big{font-size:60px;display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.name{font-size:30px;font-weight:700;margin:6px 0 2px;color:var(--accent)}
+.q{font-size:24px;font-weight:700;margin:14px 0 22px;line-height:1.5}
+.row{display:flex;gap:18px;justify-content:center;align-items:center;min-height:60px}
+button{
+  font-family:inherit;font-size:20px;font-weight:700;border:0;border-radius:999px;
+  padding:14px 34px;cursor:pointer;color:#fff;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  box-shadow:0 8px 20px rgba(230,21,95,.35);transition:transform .15s;
+}
+button:active{transform:scale(.94)}
+#yes{background:linear-gradient(135deg,#b78cff,#7c4dff);box-shadow:0 8px 20px rgba(124,77,255,.35);z-index:50;touch-action:none}
+#yes.run{position:fixed;transition:left .28s cubic-bezier(.3,1.6,.5,1),top .28s cubic-bezier(.3,1.6,.5,1)}
+#slot{display:inline-block;width:92px;height:54px}
+.hint{min-height:64px;margin-top:20px;color:var(--accent);font-size:19px;font-weight:700;line-height:1.5}
+.hint.pulse{animation:fade .35s}
+#sorry{display:none}
+.show #ask{display:none}.show #sorry{display:block}.show #yes{display:none}
+.stage{animation:pop .8s cubic-bezier(.2,1.4,.4,1)}
+.msg{font-size:28px;font-weight:700;line-height:1.55;margin:16px 0 8px}
+.msg b{color:var(--accent)}
+.iloveyou{font-family:'Pacifico',cursive,serif;font-size:46px;color:var(--accent);margin:26px 0 10px;line-height:1.3}
+.letter .line{font-size:19px;line-height:1.85;margin:0 0 14px;animation:fade .9s both}
+.letter .line.em{font-size:23px;font-weight:700;color:var(--accent)}
+.letter .big{font-size:44px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<main class="card" id="card">
+  <div id="ask">
+    <div class="big">💗</div>
+    <div class="name">සුදූ මැනික</div>
+    <div class="q">තාම තරහින්ද සුදූ? 🥺</div>
+    <div class="row">
+      <span id="slot"><button id="yes" type="button">ඔව්</button></span>
+      <button id="no" type="button">නෑ</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+  <div id="sorry"></div>
+</main>
+<script>
+(function(){
+  var yes=document.getElementById('yes'),no=document.getElementById('no'),
+      hint=document.getElementById('hint'),card=document.getElementById('card'),
+      sorry=document.getElementById('sorry'),hearts=document.getElementById('hearts');
+  var notes=['එහෙම කරන්න එපා සුදූ 🥺','මන් ගොඩාක් ආදරෙයීනේ නෑ කියන්නකො 💕','සොරී අනේ මැනීක 😫'];
+  var count=0;
+
+  function rect(el){return el.getBoundingClientRect()}
+  function overlap(a,b,pad){return !(a.right+pad<b.left||a.left-pad>b.right||a.bottom+pad<b.top||a.top-pad>b.bottom)}
+
+  function dodge(){
+    var w=yes.offsetWidth,h=yes.offsetHeight,m=14;
+    var vw=window.innerWidth,vh=window.innerHeight;
+    var nr=rect(no),x,y,tries=0,box;
+    if(yes.parentNode!==document.body)document.body.appendChild(yes);
+    yes.classList.add('run');
+    do{
+      x=m+Math.random()*(vw-w-2*m);
+      y=m+Math.random()*(vh-h-2*m);
+      box={left:x,top:y,right:x+w,bottom:y+h};
+      tries++;
+    }while(tries<40&&overlap(box,nr,16));
+    yes.style.left=x+'px';yes.style.top=y+'px';
+    hint.textContent=notes[count%notes.length];
+    count++;
+    hint.classList.remove('pulse');void hint.offsetWidth;hint.classList.add('pulse');
+    if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
+  }
+
+  var last=0;
+  function tryDodge(){var t=Date.now();if(t-last>450){last=t;dodge()}else{yes.classList.add('run');}}
+  ['pointerdown','touchstart','click','focus'].forEach(function(ev){
+    yes.addEventListener(ev,function(e){
+      if(e.cancelable)e.preventDefault();
+      e.stopPropagation();
+      tryDodge();
+      if(ev==='focus')yes.blur();
+    },{passive:false});
+  });
+  ['pointerenter','mouseover'].forEach(function(ev){yes.addEventListener(ev,tryDodge)});
+  document.addEventListener('pointermove',function(e){
+    var r=rect(yes),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    if(Math.hypot(e.clientX-cx,e.clientY-cy)<Math.max(r.width,r.height)*0.9)tryDodge();
+  });
+
+  function spawn(sym,n,fast){
+    for(var i=0;i<n;i++){
+      var s=document.createElement('span');
+      s.className='heart';
+      s.textContent=sym[Math.floor(Math.random()*sym.length)];
+      s.style.left=Math.random()*100+'vw';
+      s.style.fontSize=(14+Math.random()*28)+'px';
+      s.style.animationDuration=((fast?3:7)+Math.random()*5)+'s';
+      s.style.animationDelay=(Math.random()*(fast?1.2:0))+'s';
+      hearts.appendChild(s);
+      (function(el){setTimeout(function(){el.remove()},13000)})(s);
+    }
+  }
+  spawn(['💖','💗','💕','🌸'],12,false);
+  setInterval(function(){spawn(['💖','💗','💕','🌸','✨'],2,false)},1400);
+
+  var lines=[
+    ['සුදූ ඔයා දන්නවද මන් මේ ලොකේ වැඩියෙන්ම ආදරේ කරන කෙනා ඔයා',1],
+    ['ඒක මට වචනෙන් කියන්න තේරෙන්නෙ නෑ හැබැයී මන් ගොඩාක් ආදරෙයී',0],
+    ['ඔයා මට ආදරේ කරන තරම් මට ඔයාට ආදරේ කරන්න බෑ මන් දන්නවා ඒත් මන් පුලුවන් හැම විදියෙන්ම ආදරේ පෙන්නන ට්‍රයී කරනවා',0],
+    ['දන්නවද බෝලේ මගේ ජිවිතේ එලිය කරපු මැණික ඔයා',1],
+    ['මන් දන්නවා මන් හින්දා ඔයාගේ හිත රිදුනා කියලා ඒකට මට සමාවෙන්න සුදූ',0],
+    ['සමාව දෙනවා නේද😫',1],
+    ['ආදරෙයී චූටී බොලේ❤️',1]
+  ];
+
+  function stage(html){sorry.innerHTML='<div class="stage">'+html+'</div>'}
+
+  function startLetter(){
+    sorry.innerHTML='<div class="stage letter"><div class="big">💌</div><div class="name">සුදූ මැනික</div><div id="lines"></div></div>';
+    var box=document.getElementById('lines'),i=0;
+    (function next(){
+      if(i>=lines.length)return;
+      var p=document.createElement('p');
+      p.className='line'+(lines[i][1]?' em':'');
+      p.textContent=lines[i][0];
+      box.appendChild(p);
+      card.scrollTo({top:card.scrollHeight,behavior:'smooth'});
+      var d=1800+lines[i][0].length*55;
+      i++;
+      if(i===lines.length)spawn(['❤️','💖','💗','💕','🌹','🥰'],60,true);
+      setTimeout(next,d);
+    })();
+  }
+
+  no.addEventListener('click',function(){
+    document.body.classList.add('show');
+    spawn(['❤️','💖','💗','💕','🌹','✨','🥰'],70,true);
+    setInterval(function(){spawn(['❤️','💖','💕','🌹'],4,true)},1500);
+    stage('<div class="big">🥰</div><div class="name">සුදූ මැනික</div><div class="msg">Sorry <b>මැනික</b> ගොඩාක් ආදරෙයී❤️</div>');
+    setTimeout(function(){
+      stage('<div class="big">💖</div><div class="iloveyou">I love you ❤️</div>');
+      spawn(['❤️','💖','💗','💕'],40,true);
+    },3600);
+    setTimeout(startLetter,6800);
+  });
+})();
+</script>
+</body>
+</html>
